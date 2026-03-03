@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holi Blast by Ankryptor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Prevent scrolling during full screen color blast */
+            background: black;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer; /* Encourage clicking */
+        }
+
+        #splashCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+
+        .main-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            opacity: 0; /* Hidden initially, fades in */
+            transition: opacity 1.5s ease-in-out;
+            pointer-events: none; /* Interactable only after fade-in */
+        }
+
+        /* Ankryptor Logo Style */
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 70px;
+            height: 70px;
+            margin-bottom: -15px;
+            background: linear-gradient(45deg, #FF6F61, #EFC029);
+            border-radius: 50%;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 111, 97, 0.7);
+            animation: pulseLogo 2s infinite ease-in-out;
+            pointer-events: auto; /* Logo is clickable */
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(239, 192, 41, 1);
+        }
+
+        @keyframes pulseLogo {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 111, 97, 0.7); }
+            50% { box-shadow: 0 0 25px rgba(239, 192, 41, 1); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08); /* Dark background with glass effect */
+            backdrop-filter: blur(18px);
+            border-radius: 25px;
+            padding: 50px;
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            animation: fadeInCard 2s forwards ease-out;
+            animation-delay: 1.5s;
+            pointer-events: auto; /* Card content is interactable */
+        }
+
+        @keyframes fadeInCard {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 10px #ff4757, 0 0 20px #2ed573, 0 0 30px #1e90ff, 0 0 40px #ffa502;
+            margin: 20px 0;
+            animation: glowText 2s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px #ff4757; }
+            to { text-shadow: 0 0 20px #2ed573, 0 0 30px #1e90ff, 0 0 40px #ffa502; }
+        }
+
+        p {
+            color: #ddd;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .insta-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, #EFC029 0%, #FF6F61 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(255, 111, 97, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .insta-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 12px 25px rgba(239, 192, 41, 0.6);
+        }
+
+        /* Intro Text Style */
+        #introText {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 2.5rem;
+            text-align: center;
+            z-index: 5;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: initialGlow 1s infinite alternate;
+            transition: opacity 1s ease-out;
+        }
+
+        @keyframes initialGlow {
+            from { opacity: 0.6; }
+            to { opacity: 1; text-shadow: 0 0 15px #FF6F61; }
+        }
+    </style>
+</head>
+<body onclick="handleStart()">
+
+    <div id="introText">CLICK ANYWHERE!</div>
+
+    <canvas id="splashCanvas"></canvas>
+
+    <div class="main-container" id="mainContainer">
+        <a href="https://instagram.com/ankryptor" target="_blank" class="logo">A</a>
+        <div class="card">
+            <h1>HAPPY HOLI!</h1>
+            <p>Holi ke is pavan tyohar par, rangon se bhara har pal ho, har khwahish puri ho aur har ek din dher saari khushiyan laye! <br><strong>#AnkryptorStyle</strong></p>
+            
+            <a href="https://instagram.com/ankryptor" target="_blank" class="insta-btn">
+                📸 Join the Blast @ankryptor
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const canvas = document.getElementById('splashCanvas');
+        const ctx = canvas.getContext('2d');
+        const introText = document.getElementById('introText');
+        const mainContainer = document.getElementById('mainContainer');
+        const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#FF6F61', '#EFC029', '#ffffff'];
+        let hasStarted = false;
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        setCanvasSize();
+        window.addEventListener('resize', setCanvasSize);
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 8 + 4;
+                this.speed = Math.random() * 10 + 5;
+                this.angle = Math.random() * 2 * Math.PI;
+                this.opacity = 1;
+                this.friction = 0.96;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+                this.speed *= this.friction;
+                this.radius -= 0.1;
+                this.opacity -= 0.01;
+                if (this.radius > 0) {
+                    this.draw();
+                }
+            }
+        }
+
+        let particles = [];
+        function createBlast(x, y) {
+            for (let i = 0; i < 50; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.opacity > 0 && p.radius > 0);
+            particles.forEach(p => p.update());
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Initial, random blasts
+        function randomInitialBlasts() {
+            const numBlasts = 6;
+            for (let i = 0; i < numBlasts; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createBlast(x, y);
+                }, i * 350); // Stagger blasts
+            }
+        }
+
+        function handleStart() {
+            if (!hasStarted) {
+                hasStarted = true;
+                introText.style.opacity = '0'; // Hide "Click" text
+                document.body.style.overflow = 'auto'; // Enable scrolling
+
+                // Sequence for full effect
+                randomInitialBlasts(); // 1. Initial splashes
+
+                // Confetti blast on start for extra sparkle
+                confetti({
+                    particleCount: 150,
+                    spread: 120,
+                    origin: { y: 0.6 },
+                    colors: colors
+                });
+
+                // 2. Main content fade-in
+                setTimeout(() => {
+                    mainContainer.style.opacity = '1';
+                    mainContainer.style.pointerEvents = 'auto'; // Make content interactable
+                    
+                    // Continual, gentle confetti after fade-in
+                    setInterval(() => {
+                        if (hasStarted) {
+                            confetti({
+                                particleCount: 5,
+                                spread: 55,
+                                angle: 60,
+                                origin: { x: 0 },
+                                colors: colors
+                            });
+                            confetti({
+                                particleCount: 5,
+                                spread: 55,
+                                angle: 120,
+                                origin: { x: 1 },
+                                colors: colors
+                            });
+                        }
+                    }, 1000); 
+
+                }, 1500); // Start fade-in after initial blasts
+
+                // 3. Keep listening for user interaction/more blasts
+                document.addEventListener('mousedown', (e) => {
+                    createBlast(e.clientX, e.clientY);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
